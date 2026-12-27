@@ -21,6 +21,7 @@ NextLeap PM Fellowship, Groww case, by Ravi Kant Bhagat.
 - Milestone 1, market research and KPI tree: mentor-selected deck by Bhuvanesh Kumar
 - [Milestone 2: user research](docs/milestone-2-user-research.pdf)
 - [Milestone 3: solution brief](docs/milestone-3-solution-brief.pdf) and [clickable prototype](https://next-step-learn-pi.vercel.app/)
+- **[Milestone 4: product requirements document (PRD)](docs/milestone-4-prd.pdf)**
 
 ## What it does
 
