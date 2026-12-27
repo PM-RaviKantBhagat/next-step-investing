@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="app">
+<!-- The helper's robot, drawn for this app -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="robo" viewBox="0 0 48 48"><path d="M24 7v6" stroke="#fff" stroke-width="3"/><circle cx="24" cy="5.5" r="3.5" fill="#5ff0c4"/><rect x="2" y="20" width="8" height="13" rx="3.5" fill="#5ff0c4"/><rect x="38" y="20" width="8" height="13" rx="3.5" fill="#5ff0c4"/><rect x="6.5" y="11.5" width="35" height="31" rx="10.5" fill="#fff"/><rect x="11.5" y="18" width="25" height="14" rx="7" fill="#06382c"/><circle cx="18.7" cy="25" r="3.1" fill="#5ff0c4"/><circle cx="29.3" cy="25" r="3.1" fill="#5ff0c4"/><path d="M19.5 36q4.5 3.4 9 0" fill="none" stroke="#06382c" stroke-width="2.6" stroke-linecap="round"/></symbol></svg>
 <button class="vt" id="vt">Tester panel</button>
 <div class="wrap">
 <section class="side">
@@ -21,7 +23,7 @@
 <p class="disc">Tap inside the phone to use the app, or jump to any step above.</p>
 </section>
 <div class="phone"><div class="stage"><div class="scr" id="scr"></div>
-<button class="fab" id="fab" data-go="ask" aria-label="Ask Next Step, the question helper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-8l-5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/><path d="M8.5 10.5v.1M12 10.5v.1M15.5 10.5v.1" stroke-width="2.4"/></svg></button></div></div>
+<button class="fab" id="fab" data-go="ask" aria-label="Ask Next Step, the AI helper"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33.5"/><circle cx="36" cy="36" r="33.5" pathLength="100" stroke-dasharray="30 70"/></svg><svg class="robo" viewBox="0 0 48 48" aria-hidden="true"><use href="#robo"/></svg></button></div></div>
 </div>
 <script src="app.js"></script>
 <script type="module" src="helper/index.js"></script>

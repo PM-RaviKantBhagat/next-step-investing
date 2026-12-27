@@ -140,10 +140,12 @@ h2{font-size:20px;line-height:1.3;margin:0 0 4px;font-weight:500;color:var(--hea
 .top-q{border-top:1px solid var(--line)}.top-q summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;cursor:pointer;color:var(--head);font-size:14.5px;list-style:none}.top-q summary::-webkit-details-marker{display:none}
 .top-q summary small{color:var(--mute)}.top-q summary::after{content:'';width:7px;height:7px;border:solid var(--mute);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 4px 0 10px}.top-q summary small{margin-left:auto}.top-q[open] summary::after{transform:rotate(225deg)}.top-q .sugg{padding-bottom:12px}
 .stage{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--mint)}
-.fab{position:absolute;right:20px;bottom:var(--fab,92px);width:56px;height:56px;border:0;border-radius:50%;background:var(--gt);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:5;box-shadow:0 0 0 7px #fff,0 8px 22px 4px rgba(20,60,48,.28);transition:transform .16s cubic-bezier(.23,1,.32,1)}
-.fab[hidden]{display:none}.fab:active{transform:scale(.95)}.fab:focus-visible{outline:2px solid var(--head);outline-offset:9px}.fab svg{width:27px;height:27px}
+.fab{position:absolute;right:20px;bottom:var(--fab,92px);width:56px;height:56px;border:0;border-radius:50%;background:var(--gt);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:5;box-shadow:0 0 0 8px #fff,0 6px 18px 8px rgba(20,60,48,.2);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.fab[hidden]{display:none}.fab:active{transform:scale(.95)}.fab:focus-visible{outline:2px solid var(--head);outline-offset:9px}.fab .robo{width:40px;height:40px;margin-top:-3px}
 /* The turning ring */
-.fab::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--mint) 0 25%,var(--g));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));animation:turn 3.6s linear infinite}
+.fab .ring{position:absolute;inset:-8px;width:72px;height:72px;fill:none;stroke-width:3.5;stroke-linecap:round;animation:turn 3.2s linear infinite}.ring circle:first-child{stroke:#cfeee3}.ring circle:last-child{stroke:var(--g)}
 .hasfab .body{padding-bottom:92px}
 .grow{animation:grow .38s cubic-bezier(.23,1,.32,1)}
 @keyframes grow{from{clip-path:circle(28px at calc(100% - 48px) calc(100% - var(--fab,92px) - 28px))}to{clip-path:circle(150% at calc(100% - 48px) calc(100% - var(--fab,92px) - 28px))}}
+.bot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gt);display:grid;place-items:center}.bot svg{width:25px;height:25px;margin-top:-2px}
+.ans{display:flex;gap:10px;width:100%}.ans>div{flex:1;min-width:0}.ans .wait{min-height:34px;margin:0}
