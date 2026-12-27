@@ -72,7 +72,7 @@ const pick=(k,label,opts,v,ph)=>`<label class="sel"><span class="vh">${label}</s
 const range=n=>Array.from({length:n},(_,j)=>[j+1,nth(j+1)]);
 const days=()=>pick('payday','Payday',[...range(28),['last','Last day of the month']],st.payday,'Pick a date');
 /* The round chat button sits outside the screen's HTML, so its ring keeps turning while screens redraw. */
-const FAB=['home','learn','list','fund','review','sips','you'];
+const FAB=['home','learn','list','fund','sips','you'];
 const askHint='<p class="rl" style="margin-top:14px">Not sure what a word means? Tap the round chat button.</p>';
 const askBtn=q=>`<button data-ask="${esc(q)}" ${st.asking?'disabled':''}>${esc(q)}</button>`;
 /* Says where an answer came from. "Live AI" appears only when a model wrote it just now. */
