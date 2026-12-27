@@ -75,7 +75,7 @@ const days=()=>pick('payday','Payday',[...range(28),['last','Last day of the mon
    It shows on every screen except the chat itself. Where there are buttons at the bottom, it gets its own space beside them. */
 const placeFab=chat=>{$('fab').hidden=chat;if(chat)return;const f=scr.querySelector('.foot');scr.classList.toggle('hasfab',!f);
  scr.parentNode.style.setProperty('--fab',(f?(f.offsetHeight-56)/2:92)+'px')};
-const askHint='<p class="rl" style="margin-top:14px">Not sure what a word means? Tap the round chat button.</p>';
+const askHint='<p class="rl" style="margin-top:14px">Not sure what a word means? Tap the robot.</p>';
 const bot='<span class="bot"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#robo"/></svg></span>';
 const askBtn=q=>`<button data-ask="${esc(q)}" ${st.asking?'disabled':''}>${esc(q)}</button>`;
 /* Says where an answer came from. "Live AI" appears only when a model wrote it just now. */
