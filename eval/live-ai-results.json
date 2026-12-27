@@ -47,5 +47,5 @@
   "money got deducted but when will units come",
   "what if i enter wrong nominee can i change"
  ],
- "note": "One answer (AMC closes down) called investments 'protected', which is stronger than its source. The prompt now rules that word out; not retested yet."
+ "note": "One answer (AMC closes down) called investments 'protected', which is stronger than its source. The prompt alone did not stop it when retested, so the app now drops any live answer that calls money safe or protected and shows the closest saved answer. Since this test, a near match is also shown when live AI finds no answer."
 }

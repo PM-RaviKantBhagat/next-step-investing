@@ -172,8 +172,8 @@ Question
   -> Personal details or advice?      yes -> politely declines
   -> Strong match with a saved answer?     yes -> shows it, without leaving the phone
   -> Live AI writes an answer from the related saved answers only
-       -> Check: names a source, short, no advice    fails -> not shown
-  -> Live AI off, busy or out of credit -> closest saved answer,
+       -> Check: names a source, short, no advice, no claim of safety    fails -> not shown
+  -> Live AI off, busy, out of credit or unsure -> closest saved answer,
        or "I don't have a source for that" with saved questions that may help
 ```
 
@@ -216,7 +216,7 @@ The new questions were written after the rules were finished, so they are the fa
 | Advice questions declined | 9 of 9 |
 | Off-topic questions declined | 6 of 6 |
 
-The free credit allowed about 5 live answers a minute. Over that, the app showed saved answers, as planned. One live answer used a stronger word than its source ("protected"), so the instructions now rule that out.
+The free credit allowed about 5 live answers a minute. Over that, the app showed saved answers, as planned. One live answer used a stronger word than its source ("protected"). The app now drops any live answer that calls money safe or protected, and shows the closest saved answer instead.
 
 "Answered" does not measure how helpful people found it. Full output: [`eval/results.json`](eval/results.json) and [`eval/live-ai-results.json`](eval/live-ai-results.json).
 

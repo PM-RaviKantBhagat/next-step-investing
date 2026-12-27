@@ -1,4 +1,4 @@
-import { check, soundsLikeAdvice } from './guard.js';
+import { check, soundsLikeAdvice, soundsTooSafe } from './guard.js';
 import { search } from './retrieve.js';
 import { LIBRARY } from './library.js';
 import { CHECKED, SOURCES } from './sources.js';
@@ -53,10 +53,11 @@ export async function answer(question, model) {
   try {
     const passages = found.map(f => ({ id: f.entry.id, text: `${f.entry.question} ${f.entry.answer}` }));
     const out = await model(question, passages);
-    if (out.status === 'advice' || out.status === 'not_covered') return decline(out.status, found);
+    if (out.status === 'advice') return decline('advice');
+    if (out.status === 'not_covered') return fallback; // the closest saved answer, if there is one
     const used = found.map(f => f.entry).filter(e => out.passages.includes(e.id));
     const text = String(out.answer || '').trim();
-    if (out.status === 'answered' && text && used.length && sentences(text) <= 4 && text.length < 700 && !soundsLikeAdvice(text)) {
+    if (out.status === 'answered' && text && used.length && sentences(text) <= 4 && text.length < 700 && !soundsLikeAdvice(text) && !soundsTooSafe(text)) {
       return { kind: 'answered', by: 'live', answer: text, sources: cite(used) };
     }
     console.warn('ask: live answer rejected by checks');

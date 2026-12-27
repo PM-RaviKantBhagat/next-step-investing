@@ -57,3 +57,7 @@ export function check(question) {
 /* Last check on what the model wrote. Anything that sounds like a suggestion is thrown away. */
 const ADVISING = /\b(?:you\s+should\s+(?:invest|buy|sell|choose|pick|consider|start|stop|go|opt)|i(?:'d|\s+would)?\s+(?:recommend|suggest)|we\s+(?:recommend|suggest)|(?:is|are)\s+(?:the\s+)?(?:best|ideal|suitable|right)\s+(?:for\s+you|choice|option)|suits?\s+you|good\s+(?:choice|option)\s+for)\b/i;
 export const soundsLikeAdvice = text => ADVISING.test(text);
+
+/* A live answer must not make a fund sound safer than its source does. "Not safe" and "not protected" are fine. */
+const SAFE = /(?<!\b(?:not|never|no|isn't|aren't)\s+(?:\w+\s+)?)\b(?:protected|safe|safely|secure|risk[\s-]free|no\s+risk)\b/i;
+export const soundsTooSafe = text => SAFE.test(text);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check, soundsLikeAdvice } from '../public/helper/guard.js';
+import { check, soundsLikeAdvice, soundsTooSafe } from '../public/helper/guard.js';
 import { answer, local } from '../public/helper/answer.js';
 import { search } from '../public/helper/retrieve.js';
 import { LIBRARY } from '../public/helper/library.js';
@@ -71,6 +71,7 @@ test('a live reply is dropped if it advises, cites nothing, or runs long', async
   const say = (text, passages = [id]) => async () => ({ status: 'answered', answer: text, passages });
   for (const bad of [
     say('You should buy an index fund.'),
+    say('Your money is protected.'),
     say('Nifty is an index.', []),
     say('Nifty is an index.', ['made-up']),
     say('One. Two. Three. Four. Five.')
@@ -86,6 +87,17 @@ test('when live AI is refused or out of credit, the closest saved answer is show
   assert.equal(r.by, 'closest');
   assert.ok(r.question);
   assert.equal(calls, 1);
+});
+
+test('live AI can decline advice, and a near match is still shown when it finds no answer', async () => {
+  const say = status => async () => ({ status, answer: '', passages: [] });
+  assert.equal((await answer(LOOSE, say('advice'))).kind, 'advice');
+  assert.equal((await answer(LOOSE, say('not_covered'))).by, 'closest');
+});
+
+test('claims of safety are caught, warnings are not', () => {
+  for (const t of ['Your money is protected.', 'They are safe.', 'It is risk-free.']) assert.ok(soundsTooSafe(t), t);
+  for (const t of ['They are not risk-free.', 'It is not safe.', 'It can lose money.']) assert.ok(!soundsTooSafe(t), t);
 });
 
 test('the model only gets the question and saved passages', async () => {
