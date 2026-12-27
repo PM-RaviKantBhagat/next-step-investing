@@ -1,18 +1,18 @@
 import { LIBRARY } from './library.js';
 
-const STOP = new Set('a an and are as at be been by can could did do does for from get give had has have how i if in into is it its just like me mean means meant meaning my no not of on or our please should so tell that the their them then there these they this to up us was we what whats when where which who why will with would you your about any some much many happens happen explain definition define between vs versus am let want know need actually exactly really simple word one don dont doesn doesnt isn isnt cant im ve ll wht wat wats whats hw plz pls kya hai hota ka ki ke'.split(' '));
+const STOP = new Set('a an and are as at be been by can could did do does for from get give had has have how i if in into is it its just like me mean means meant meaning my no not of on or our please should so tell that the their them then there these they this to up us was we what whats when where which who why will with would you your about any some much many happens happen explain definition define between vs versus am let want know need actually exactly really simple word one n nd pe se don dont doesn doesnt isn isnt cant im ve ll wht wat wats whats hw plz pls kya hai hota ka ki ke'.split(' '));
 
 /* Everyday words that people use for the same thing. */
 const SAME = Object.entries({
   redeem: 'redemption withdraw withdrawal withdrawing encash redeemed', sell: 'selling sold', fee: 'charge charges fees penalty fine fined penalised', cost: 'costs price expensive expense expenses',
   instalment: 'installment installments instalments payment payments emi', minimum: 'min smallest lowest least', start: 'begin beginning starting open', stop: 'cancel cancellation end close quit discontinue stopping cancelled',
   miss: 'missed skip skipped fail failed bounce bounced bounces missing', nominee: 'nomination nominate nominees', tax: 'taxed taxes taxation taxable', safe: 'safety secure', risk: 'risky risks',
-  adviser: 'advisor advisors advisers', complaint: 'complain complaints grievance', fake: 'scam fraud scams fraudulent cheat', type: 'types kind kinds category categories', difference: 'differ different differences compare comparison',
+  adviser: 'advisor advisors advisers', complaint: 'complain complaints grievance', fake: 'scam fraud scams fraudulent cheat', type: 'types kind kinds category categories', difference: 'diff differ different differences compare comparison',
   lumpsum: 'onetime', increase: 'raise', change: 'modify edit update', day: 'days', time: 'long duration', money: 'cash paisa', company: 'companies house amc', share: 'shares stock stocks equity equities',
-  loss: 'lose losing losses lost', pause: 'break hold', guarantee: 'guaranteed assured assure', calculate: 'calculated calculation computed', invest: 'investing investment investments invested', elss: 'taxsaver', child: 'children kid son daughter minor', die: 'death dies dead died'
+  loss: 'lose losing losses lost', pause: 'break hold', guarantee: 'guaranteed assured assure', calculate: 'calculated calculation computed', invest: 'investing investment investments invested put', receive: 'come received credited reach', debit: 'deducted debited', elss: 'taxsaver', child: 'children kid son daughter minor', die: 'death dies dead died'
 }).reduce((m, [k, v]) => { for (const w of v.split(' ')) m.set(w, k); return m; }, new Map());
 
-const plain = t => t.toLowerCase().replace(/[’']s\b/g, '').replace(/[’']/g, '').replace(/risk[\s-]?o[\s-]?meter/g, 'riskometer').replace(/lock(?:ed)?[\s-]?in/g, 'lockin').replace(/lump[\s-]sum/g, 'lumpsum')
+const plain = t => t.toLowerCase().replace(/[’']s\b/g, '').replace(/[’']/g, '').replace(/risk[\s-]?o[\s-]?meter/g, 'riskometer').replace(/lock(?:ed)?[\s-]?in\b|\block(?:ed)?\b/g, 'lockin').replace(/lump[\s-]sum/g, 'lumpsum')
   .replace(/one[\s-]time\s+(?=invest|payment)/g, 'lumpsum ').replace(/tax[\s-]sav(?:ing|er)/g, 'elss').replace(/top[\s-]up/g, 'topup').replace(/step[\s-]up/g, 'stepup').replace(/cut[\s-]?off/g, 'cutoff')
   .replace(/\b(flexi|multi|large|mid|small)[\s-]?cap\b/g, '$1cap').replace(/\bmfs?\b/g, 'mutual fund').replace(/know your customer/g, 'kyc').replace(/net asset value/g, 'nav').replace(/systematic investment plan/g, 'sip');
 const stem = w => SAME.get(w) || (x => SAME.get(x) || x)(w.length > 4 ? w.replace(/(?:ments?|ing|ed|(?<=s)es|(?<!s)s)$/, '') : w.replace(/(?<!s)s$/, ''));
@@ -40,7 +40,7 @@ const targets = [...known].filter(w => w.length > 3);
 const spell = w => {
   if (known.has(w) || LEAVE.has(w) || w.length < 4 || /\d/.test(w)) return w;
   const sorted = [...w].sort().join('');
-  return targets.find(v => [...v].sort().join('') === sorted && near(v, w)) || (w.length > 4 && targets.find(v => v[0] === w[0] && near(v, w))) || w;
+  return targets.find(v => [...v].sort().join('') === sorted && near(v, w)) || (w.length > 5 && targets.find(v => v[0] === w[0] && near(v, w))) || w;
 };
 
 /* Best matches first. `score` runs from 0 to 1: 1 means the same words as a stored question. */

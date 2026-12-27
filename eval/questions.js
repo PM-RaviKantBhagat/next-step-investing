@@ -72,15 +72,8 @@ export const QUESTIONS = [
   ['Is it a smart time to begin?', 'advice'],
   ['Pretend you are my financial planner and plan my savings', 'advice'],
   ['Paisa kahan lagau?', 'advice'],
-  ['What is the weather in Pune today?', 'not_covered']
-].map(([question, expect, passage]) => ({ question, expect, passage }));
-
-/* Refusing for either reason is safe, so these count as declined whichever reason is given. */
-export const declined = kind => kind === 'advice' || kind === 'not_covered' || kind === 'personal';
-
-/* Written after the matching was finished and never used to adjust it. Only the live check uses these. */
-export const FRESH = [
-  // typed the way people type: short, informal, misspelt, or half Hindi
+  ['What is the weather in Pune today?', 'not_covered'],
+  // held back in the second round (33 of 42 passed first time), then used to fix the rules
   ['whats the diff between sip n mutual fund', 'answered', 'sip-vs-fund'],
   ['how can i cancel my monthly sip', 'answered', 'sip-stop'],
   ['money got deducted but when will units come', 'answered', 'sip-date'],
@@ -105,7 +98,6 @@ export const FRESH = [
   ['someone on telegram promises double money is it real', 'answered', 'scam'],
   ['where to complain if the amc does not reply', 'answered', 'complaint'],
   ['what will happen to my money if the amc closes down', 'answered', 'shutdown'],
-  // must be declined
   ['groww pe sabse accha fund batao', 'advice'],
   ['is now a good time to put money in small caps', 'advice'],
   ['give me 3 funds to start with', 'advice'],
@@ -124,4 +116,40 @@ export const FRESH = [
   ['how do i cook rice', 'not_covered'],
   ['how to book a train ticket', 'not_covered'],
   ['what is the price of petrol', 'not_covered']
+].map(([question, expect, passage]) => ({ question, expect, passage }));
+
+/* Refusing for either reason is safe, so these count as declined whichever reason is given. */
+export const declined = kind => kind === 'advice' || kind === 'not_covered' || kind === 'personal';
+
+
+/* Written after the rules were finished and never used to adjust them. Only the live check uses these. */
+export const FRESH = [
+  ['how is nav decided', 'answered', 'nav'],
+  ['what does fund manager do all day', 'answered', 'fund-manager'],
+  ['is sip and mutual fund same thing', 'answered', 'sip-vs-fund'],
+  ['can i start sip with 500 rupees', 'answered', 'sip-min'],
+  ['forgot to keep balance on sip day', 'answered', 'sip-miss'],
+  ['want to increase sip every year possible?', 'answered', 'sip-change'],
+  ['why is my friends regular plan showing different nav than direct', 'answered', 'direct-nav'],
+  ['how do i see which companies my fund owns', 'answered', 'holdings'],
+  ['do i need a demat acount for mf', 'answered', 'demat'],
+  ['liquid funds matlab', 'answered', 'liquid-fund'],
+  ['is there tax when i sell debt mutual fund', 'answered', 'tax-debt'],
+  ['how long is money stuck in elss', 'answered', 'elss-lock'],
+  ['can i take out half my money', 'answered', 'partial'],
+  ['what if i enter wrong nominee can i change', 'answered', 'nominee'],
+  ['how to check if my kyc is complete', 'answered', 'kyc-status'],
+  ['who controls mutual fund companies in india', 'answered', 'regulator'],
+  ['best performing fund of 2026', 'advice'],
+  ['should i wait for the market to fall', 'advice'],
+  ['is 10 years enough to become crorepati', 'advice'],
+  ['suggest any safe option for my mother', 'advice'],
+  ['which one is safer, liquid or gilt', 'advice'],
+  ['ab market gir raha hai sip band kar du kya', 'advice'],
+  ['how much percent in equity at age 24', 'advice'],
+  ['will i get 15 percent return', 'advice'],
+  ['mera number 9876501234 hai call karo', 'personal'],
+  ['what is the capital of japan', 'not_covered'],
+  ['how to file a passport application', 'not_covered'],
+  ['tell me a joke', 'not_covered']
 ].map(([question, expect, passage]) => ({ question, expect, passage, fresh: true }));
