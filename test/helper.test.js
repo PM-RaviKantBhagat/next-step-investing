@@ -115,7 +115,7 @@ test('live AI is off unless LIVE_AI is on, is limited per visitor, and sends one
   assert.equal(calls.length, 1);
   assert.ok(calls[0].max_tokens <= 500);
   for (let i = 0; i < 10; i++) await ask();
-  assert.equal(calls.length, 8);
+  assert.equal(calls.length, 4);
   assert.equal(await ask(), 'closest');
 });
 

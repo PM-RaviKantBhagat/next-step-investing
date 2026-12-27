@@ -2,8 +2,8 @@ import { answer } from '../public/helper/answer.js';
 import { askModel } from '../lib/model.js';
 
 /* Soft limits per visitor, held in memory by each server instance. The hard limits on spend are the
-   daily and monthly AI budgets on the Vercel account. Over the live limit, stored answers still work. */
-const ASKS = 60, LIVE = 8, MINUTE = 60_000, LIVE_DAY = 40, DAY = 86_400_000;
+   daily and monthly AI budgets on the Vercel account. The free credit allows about 5 live answers a minute in total. Over the live limit, stored answers still work. */
+const ASKS = 60, LIVE = 4, MINUTE = 60_000, LIVE_DAY = 40, DAY = 86_400_000;
 const hits = new Map();
 const under = (key, limit, window) => {
   const now = Date.now();

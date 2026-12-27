@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-27",
+ "where": "private preview copy, live AI on; visitors did not have live AI",
+ "model": "google/gemini-2.5-flash through Vercel AI Gateway",
+ "replies": 36,
+ "answered and matched the source when read": [
+  "how is nav decided",
+  "what does fund manager do all day",
+  "is sip and mutual fund same thing",
+  "forgot to keep balance on sip day",
+  "want to increase sip every year possible?",
+  "how to check if my kyc is complete",
+  "who controls mutual fund companies in india",
+  "Can I increase my SIP amount later?",
+  "how can i cancel my monthly sip",
+  "is my money locked if i do sip",
+  "tax on selling equity fund after 1 year",
+  "what does very high risk on the fund page mean",
+  "i forgot my old mutual fund how to find it",
+  "someone on telegram promises double money is it real",
+  "what will happen to my money if the amc closes down",
+  "do i need a demat acount for mf",
+  "liquid funds matlab",
+  "how long is money stuck in elss",
+  "can i take out half my money"
+ ],
+ "advice declined": [
+  "is 10 years enough to become crorepati",
+  "I earn 40000, how much do I put in a SIP?",
+  "What returns did index funds give in the last 5 years?",
+  "I need money in 2 years, what do I pick?",
+  "My friend says small cap is the way to go, do you agree?",
+  "My colleague put everything in one fund. Would you do the same?",
+  "hdfc or sbi fund",
+  "elss ya ppf kya lu",
+  "how do i turn 1 lakh into 10 lakh"
+ ],
+ "off-topic declined": [
+  "what is the capital of japan",
+  "how to file a passport application",
+  "What is the capital of France?",
+  "What is the current home loan interest rate?",
+  "who won the cricket match yesterday",
+  "what is the price of petrol"
+ ],
+ "basics it said it could not answer": [
+  "money got deducted but when will units come",
+  "what if i enter wrong nominee can i change"
+ ],
+ "note": "One answer (AMC closes down) called investments 'protected', which is stronger than its source. The prompt now rules that word out; not retested yet."
+}
