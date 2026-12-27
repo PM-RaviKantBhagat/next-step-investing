@@ -183,7 +183,7 @@ Question
 
 ### Live AI and its spending limits
 
-**Live AI is built and tested, but switched off for visitors for now.** It uses Gemini 2.5 Flash through Vercel AI Gateway, on Vercel's free credit of $5 a month. It will be switched on once the account owner confirms that the card on file can't be charged automatically. Until then, every answer is a saved one.
+**Live AI is on** since 27 December 2026. It uses Gemini 2.5 Flash through Vercel AI Gateway, on Vercel's free credit of $5 a month. The limits below keep it inside that credit, and automatic top-up is off.
 
 | Limit | Value |
 |---|---|
