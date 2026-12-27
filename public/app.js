@@ -103,7 +103,7 @@ const V={
   <div class="box"><b style="font-weight:500;color:var(--head);font-size:16px">Want a reminder on salary day?</b><p class="rl" style="margin:4px 0 12px">One message a month, on the day you get paid, to plan your next investment. Off unless you say yes.</p><span class="rl" style="color:var(--head)">When does your salary arrive?</span>${days()}</div></div>
   <div class="foot"><button class="btn" data-go="optin" ${st.payday?'':'disabled'}>Yes, remind me</button><button class="btn txt" data-go="optout">No thanks</button></div>`,
  notif:()=>`${sb}<div class="body">${homeBody()}</div>${tabs('home')}
-  <div class="dim"><div class="hn" style="flex-direction:column"><div style="display:flex;gap:11px"><span class="ap">N</span><span><b>Next Step</b> <small>· salary day, now</small><p>The reminder you asked for: want to plan your next investment? You decide what, how much, or not at all.</p></span></div>
+  <div class="dim"><div class="hn" style="flex-direction:column"><div style="display:flex;gap:11px"><span class="ap"></span><span><b>Next Step</b> <small>· salary day, now</small><p>The reminder you asked for: want to plan your next investment? You decide what, how much, or not at all.</p></span></div>
   <div class="hna"><button data-go="open">Open</button><button data-go="later">Later</button></div></div></div>`,
  home:()=>`${sb}<div class="body">${homeBody()}</div>${tabs('home')}`,
  q:k=>{const q=Q[k],n=+k[1];return`${sb}<div class="body">${bar(n)}<h2>${q.t}</h2><p class="sub">${q.s}</p>

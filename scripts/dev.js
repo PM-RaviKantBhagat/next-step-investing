@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import ask from '../api/ask.js';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
-const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const port = process.env.PORT || 3000;
 
 createServer(async (req, res) => {

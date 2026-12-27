@@ -8,6 +8,8 @@ Many people start one SIP and never make a second choice. Next Step brings them 
 
 NextLeap PM Fellowship, Groww case, by Ravi Kant Bhagat.
 
+The app and PRD were made with AI help (Claude), based on Ravi's own research and direction.
+
 ## Disclaimer
 
 - This is a student concept. It is **not a Groww product** and is not linked to Groww, SEBI, AMFI or NISM.
