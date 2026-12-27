@@ -131,7 +131,7 @@ test('a question with a saved answer never leaves the phone', async () => {
 
 test('the round chat button opens the chat and brings people back to the same screen', () => {
   const a = open();
-  assert.ok(a.$('#fab').hidden); // not on the opt-in screen
+  assert.ok(!a.$('#fab').hidden);
   a.click('[data-go=optout]');
   assert.ok(!a.$('#fab').hidden);
   const home = a.body();

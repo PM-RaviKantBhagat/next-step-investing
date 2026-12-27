@@ -71,8 +71,10 @@ const dot=(f)=>`<span class="fl" style="background:${COL[f[1]]}">${ini(f[0])}</s
 const pick=(k,label,opts,v,ph)=>`<label class="sel"><span class="vh">${label}</span><select data-sel="${k}">${ph?`<option value="" ${v==null?'selected':''} disabled>${ph}</option>`:''}${opts.map(([o,t])=>`<option value="${o}" ${String(v)===String(o)?'selected':''}>${t}</option>`).join('')}</select>${ic('back',2)}</label>`;
 const range=n=>Array.from({length:n},(_,j)=>[j+1,nth(j+1)]);
 const days=()=>pick('payday','Payday',[...range(28),['last','Last day of the month']],st.payday,'Pick a date');
-/* The round chat button sits outside the screen's HTML, so its ring keeps turning while screens redraw. */
-const FAB=['home','learn','list','fund','sips','you'];
+/* The round chat button sits outside the screen's HTML, so its ring keeps turning while screens redraw.
+   It shows on every screen except the chat itself. Where there are buttons at the bottom, it gets its own space beside them. */
+const placeFab=chat=>{$('fab').hidden=chat;if(chat)return;const f=scr.querySelector('.foot');scr.classList.toggle('hasfab',!f);
+ scr.parentNode.style.setProperty('--fab',(f?(f.offsetHeight-56)/2:92)+'px')};
 const askHint='<p class="rl" style="margin-top:14px">Not sure what a word means? Tap the round chat button.</p>';
 const askBtn=q=>`<button data-ask="${esc(q)}" ${st.asking?'disabled':''}>${esc(q)}</button>`;
 /* Says where an answer came from. "Live AI" appears only when a model wrote it just now. */
@@ -158,7 +160,7 @@ const shown={first:'optin_shown',notif:'nudge_shown',home:'home_card_shown',lear
 const toast=m=>{const e=scr.querySelector('.toast');if(!e)return;e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
 const draw=()=>{const s=S[st.i];document.body.classList.toggle('app',st.app);$('vt').textContent=st.app?'Tester panel':'Hide tester panel';
  scr.innerHTML=(Q[s.id]?V.q(s.id):V[s.id]())+'<div class="toast" role="status"></div>';
- const f=FAB.includes(s.id);$('fab').hidden=!f;scr.classList.toggle('hasfab',f);
+ placeFab(s.id==='ask');
  $('flow').innerHTML=S.slice(0,FLOWN).map((x,j)=>`<li><button data-jump="${j}" ${j===st.i?'aria-current="step"':''}><span>${j+1}</span>${x.name}</button></li>`).join('');
  $('watch').textContent=s.watch;if(st.i!==last){last=st.i;if(shown[s.id])ev(shown[s.id])}};
 const redraw=()=>{const y=scr.querySelector('.body').scrollTop;draw();scr.querySelector('.body').scrollTop=y};
