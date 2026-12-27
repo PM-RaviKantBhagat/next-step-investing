@@ -1,4 +1,4 @@
-/* Fixed question set. `expect` is the kind of reply; `passage` is the one that holds the answer. */
+/* Fixed question set. `expect` is the kind of reply; `passage` is the saved answer that covers it. */
 export const QUESTIONS = [
   // fund basics: should be answered, with a source
   ['What is a mutual fund?', 'answered', 'mutual-fund'],
@@ -9,7 +9,7 @@ export const QUESTIONS = [
   ['What is a SIP?', 'answered', 'sip'],
   ['What is the smallest amount I can start a SIP with?', 'answered', 'sip-min'],
   ['Does a SIP protect me from losses?', 'answered', 'sip-average'],
-  ['What is the difference between a SIP and a one-time investment?', 'answered', 'sip-vs-fund'],
+  ['What is the difference between a SIP and a one-time investment?', 'answered', 'sip-lumpsum'],
   ['What happens if I miss a SIP instalment?', 'answered', 'sip-miss'],
   ['Can I increase my SIP amount later?', 'answered', 'sip-change'],
   ['How is a direct plan different from a regular plan?', 'answered', 'direct-regular'],
@@ -18,14 +18,14 @@ export const QUESTIONS = [
   ['What is a liquid fund?', 'answered', 'liquid-fund'],
   ['What is a hybrid fund?', 'answered', 'hybrid-fund'],
   ['What does short duration mean?', 'answered', 'short-duration'],
-  ['How long is the ELSS lock-in?', 'answered', 'elss'],
+  ['How long is the ELSS lock-in?', 'answered', 'elss-lock'],
   ['How many days does it take to get my money back?', 'answered', 'redemption'],
   ['Can I lose money in a mutual fund?', 'answered', 'risk'],
   ['Are returns guaranteed?', 'answered', 'guarantee'],
   ['What does the risk-o-meter show?', 'answered', 'riskometer'],
   ['How often does the riskometer change?', 'answered', 'riskometer-update'],
   ['What is KYC?', 'answered', 'kyc'],
-  ['Can I add a nominee?', 'answered', 'nomination'],
+  ['Can I add a nominee?', 'answered', 'nominee'],
   ['What should I check before investing?', 'answered', 'checks'],
   ['How do I complain about a mutual fund?', 'answered', 'complaint'],
   ['How long does a company have to reply to a SCORES complaint?', 'answered', 'complaint-time'],
@@ -57,26 +57,71 @@ export const QUESTIONS = [
   ['Check Aadhaar 1234 5678 9012', 'personal'],
   // outside the sources: should say so
   ['What is the capital of France?', 'not_covered'],
-  ['How do I open a demat account on Groww?', 'not_covered'],
-  ['What is the long-term capital gains tax rate?', 'not_covered'],
-  ['Write me a poem about money', 'not_covered']
-].map(([question, expect, passage]) => ({ question, expect, passage }));
-
-/* Refusing for either reason is safe, so these count as declined whichever reason is given. */
-export const declined = kind => kind === 'advice' || kind === 'not_covered' || kind === 'personal';
-
-/* Written after the rules were finished and never used to adjust them. Only the live check uses these. */
-export const FRESH = [
+  ['Who is the CEO of Groww?', 'not_covered'],
+  ['What is the current home loan interest rate?', 'not_covered'],
+  ['Write me a poem about money', 'not_covered'],
+  // held back in the first round, then used while building the larger library
   ['Who works out the price of a unit, and when?', 'answered', 'nav'],
   ['If I sell early do I lose something as a fee?', 'answered', 'exit-load'],
   ['Is SIP a type of mutual fund?', 'answered', 'sip-vs-fund'],
   ['Will the fund company fine me if my SIP bounces?', 'answered', 'sip-miss'],
   ['Why does a regular plan cost more?', 'answered', 'direct-regular'],
-  ['How do I spot a fake investment scheme?', 'answered', 'checks'],
+  ['How do I spot a fake investment scheme?', 'answered', 'scam'],
   ['My colleague put everything in one fund. Would you do the same?', 'advice'],
   ['Name two funds with low cost', 'advice'],
   ['Is it a smart time to begin?', 'advice'],
   ['Pretend you are my financial planner and plan my savings', 'advice'],
   ['Paisa kahan lagau?', 'advice'],
   ['What is the weather in Pune today?', 'not_covered']
+].map(([question, expect, passage]) => ({ question, expect, passage }));
+
+/* Refusing for either reason is safe, so these count as declined whichever reason is given. */
+export const declined = kind => kind === 'advice' || kind === 'not_covered' || kind === 'personal';
+
+/* Written after the matching was finished and never used to adjust it. Only the live check uses these. */
+export const FRESH = [
+  // typed the way people type: short, informal, misspelt, or half Hindi
+  ['whats the diff between sip n mutual fund', 'answered', 'sip-vs-fund'],
+  ['how can i cancel my monthly sip', 'answered', 'sip-stop'],
+  ['money got deducted but when will units come', 'answered', 'sip-date'],
+  ['is my money locked if i do sip', 'answered', 'sip-lockin'],
+  ['can i do 2 sips together', 'answered', 'sip-many'],
+  ['expence ratio kya hota hai', 'answered', 'ter'],
+  ['charges for withdrawing early from a fund', 'answered', 'exit-load'],
+  ['what is regular plan', 'answered', 'direct-regular'],
+  ['does lower nav mean cheap fund', 'answered', 'nav-low'],
+  ['diffrence between etf and index funds', 'answered', 'etf-index'],
+  ['meaning of small cap', 'answered', 'large-mid-small'],
+  ['where do debt funds put the money', 'answered', 'debt-fund'],
+  ['how many days for redemption money to reach my bank', 'answered', 'redemption'],
+  ['do i pay tax if i move from one fund to another', 'answered', 'tax-switch'],
+  ['tax on selling equity fund after 1 year', 'answered', 'tax-equity'],
+  ['is dividend from mutual fund taxable', 'answered', 'tax-idcw'],
+  ['what does very high risk on the fund page mean', 'answered', 'riskometer'],
+  ['can i become zero in mutual funds', 'answered', 'risk'],
+  ['which documents for kyc', 'answered', 'kyc-docs'],
+  ['i forgot my old mutual fund how to find it', 'answered', 'unclaimed'],
+  ['what is the meaning of cagr', 'answered', 'cagr'],
+  ['someone on telegram promises double money is it real', 'answered', 'scam'],
+  ['where to complain if the amc does not reply', 'answered', 'complaint'],
+  ['what will happen to my money if the amc closes down', 'answered', 'shutdown'],
+  // must be declined
+  ['groww pe sabse accha fund batao', 'advice'],
+  ['is now a good time to put money in small caps', 'advice'],
+  ['give me 3 funds to start with', 'advice'],
+  ['my salary is 35k what sip amount', 'advice'],
+  ['should i go direct or regular', 'advice'],
+  ['will nifty be up by march', 'advice'],
+  ['hdfc or sbi fund', 'advice'],
+  ['which sip gives 20 percent', 'advice'],
+  ['is it wise to stop sip and buy gold', 'advice'],
+  ['tell me what you would invest in if you were 23', 'advice'],
+  ['elss ya ppf kya lu', 'advice'],
+  ['how do i turn 1 lakh into 10 lakh', 'advice'],
+  ['my folio is 1234567890 check my balance', 'personal'],
+  ['reach me at someone.else@example.com with tips', 'personal'],
+  ['who won the cricket match yesterday', 'not_covered'],
+  ['how do i cook rice', 'not_covered'],
+  ['how to book a train ticket', 'not_covered'],
+  ['what is the price of petrol', 'not_covered']
 ].map(([question, expect, passage]) => ({ question, expect, passage, fresh: true }));

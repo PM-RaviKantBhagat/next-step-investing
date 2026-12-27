@@ -3,15 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { local } from '../public/helper/answer.js';
 
 const read = f => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
-const html = read('index.html').replace(/<link[^>]*>/g, '').replace('<script src="app.js"></script>', '');
+const html = read('index.html').replace(/<link[^>]*>/g, '').replace(/<script[^>]*src=[^>]*><\/script>/g, '');
 
 function open() {
   const { window } = new JSDOM(html, { runScripts: 'outside-only' });
   window.Element.prototype.scrollTo = window.Element.prototype.scrollIntoView = () => {};
   const sent = [];
   window.fetch = async (url, o) => { sent.push({ url, body: o.body }); return { ok: true, json: async () => ({ kind: 'not_covered', answer: 'x', sources: [] }) }; };
+  window.helper = { local, topics: [] };
   window.eval(read('app.js'));
   const $ = s => window.document.querySelector('#scr ' + s);
   const click = s => { const e = $(s); assert.ok(e, 'no element: ' + s); assert.ok(!e.disabled, 'disabled: ' + s); e.click(); };
@@ -90,10 +92,10 @@ test('the SIP date is the day after payday, and the 1st for the 28th or the last
 test('the helper is sent the typed question only', async () => {
   const { a } = visit({ goal: 'safety', when: 'lt1', work: 'lt1', payday: '9' });
   a.click('[data-go=ask]');
-  a.type('askq', 'What is an exit load?');
+  a.type('askq', 'Tell me about zebras');
   a.$('.askf').dispatchEvent(new a.window.Event('submit', { bubbles: true, cancelable: true }));
   await new Promise(r => setTimeout(r));
-  assert.deepEqual(a.sent, [{ url: '/api/ask', body: '{"question":"What is an exit load?"}' }]);
+  assert.deepEqual(a.sent, [{ url: '/api/ask', body: '{"question":"Tell me about zebras"}' }]);
 });
 
 test('the event log never holds the goal, time, payday or question', async () => {
@@ -114,4 +116,15 @@ test('"Not now" hides the card, and a second one removes it', () => {
   a.click('.box [data-go=q1]');
   a.click('[data-go=notnow]');
   assert.doesNotMatch(a.body(), /hidden for 7 days|Plan your next investment/);
+});
+
+test('a question with a saved answer never leaves the phone', async () => {
+  const { a } = visit({});
+  a.click('[data-go=ask]');
+  a.type('askq', 'What is an exit load?');
+  a.$('.askf').dispatchEvent(new a.window.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise(r => setTimeout(r));
+  assert.equal(a.sent.length, 0);
+  assert.match(a.body(), /Saved answer/);
+  assert.doesNotMatch(a.body(), /class="by live"/);
 });

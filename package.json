@@ -12,9 +12,6 @@
     "test": "node --test test/*.test.js",
     "eval": "node eval/run.js"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0"
-  },
   "devDependencies": {
     "jsdom": "^31.3.0"
   }

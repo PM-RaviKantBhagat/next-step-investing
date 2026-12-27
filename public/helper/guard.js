@@ -26,6 +26,8 @@ const ADVICE = [
   `\\b(?:highest|more|better|past|last|average|compare|comparison)\\b[^?.]{0,25}\\breturns?\\b`,
   `\\breturns?\\b[^?.]{0,20}\\b(?:last|past|of|from|in\\s+\\d)\\b[^?.]{0,20}\\b(?:year|years|fund|month|months)\\b`,
   `\\bhow\\s+much\\b[^?.]{0,30}\\b(?:will|earn|make|get|profit|become)\\b`,
+  `\\b(?:good|ideal|best|normal|decent)\\b[^?.]{0,20}\\b(?:returns?|expense\\s+ratio|nav|amount)\\b`,
+  `\\b(?:good|right|best|smart|correct|safe)\\s+(?:time|day|date|moment)\\b`,
   // common Hinglish forms
   `\\b(?:kaun\\s*sa|kon\\s*sa|konse|kaunse|kis)\\b[^?.]{0,25}\\b(?:fund|sip|scheme|share|stock|mein|me)\\b`,
   `\\b(?:kitna|kitne|kahan|kaha)\\b[^?.]{0,25}\\b(?:invest|lagau|lagaun|lagana|paisa|dalu|daalu)\\b`
@@ -33,6 +35,9 @@ const ADVICE = [
 
 /* Factual questions that would otherwise trip a rule above. */
 const FACTUAL = [
+  /^\s*how\s+much\s+(?:money\s+)?(?:do\s+i\s+need|is\s+needed|is\s+required)\s+to\s+start\s+(?:an?\s+)?(?:sip|mutual\s+funds?|investing)\s*\??\s*$/i,
+  /^\s*how\s+much\s+(?:is\s+the\s+)?(?:tax|stamp\s+duty|exit\s+load|commission|penalty|fee)\b(?![^?]*\b(?:should|invest\s+to)\b)[^?]*\??\s*$/i,
+  /^\s*(?:can|how\s+(?:can|do))\s+i\s+(?:stop|pause|cancel|change|increase|reduce|switch|sell|redeem|withdraw)\s+(?:from\s+)?(?:my\s+|an?\s+)?(?:sips?|mutual\s+funds?|funds?|units|money)(?:\s+(?:amount|units|any\s*time|at\s+any\s+time|or\s+pause\s+it|online|later))*\s*\??\s*$/i,
   /^\s*(?:are|is)\s+(?:\w+\s+){0,4}returns?\s+(?:guaranteed|fixed|assured)\s*\??\s*$/i,
   /^\s*what\s+should\s+i\s+(?:check|know|read|look\s+(?:at|for))\s+before\s+(?:i\s+)?(?:invest\w*|choos\w+|buy\w*)(?:\s+in)?(?:\s+a)?(?:\s+mutual)?(?:\s+funds?)?\s*\??\s*$/i
 ];

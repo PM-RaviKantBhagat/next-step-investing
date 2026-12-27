@@ -72,6 +72,10 @@ const pick=(k,label,opts,v,ph)=>`<label class="sel"><span class="vh">${label}</s
 const range=n=>Array.from({length:n},(_,j)=>[j+1,nth(j+1)]);
 const days=()=>pick('payday','Payday',[...range(28),['last','Last day of the month']],st.payday,'Pick a date');
 const askLink=()=>`<button class="askl" data-go="ask">${ic('ask')}<span><b>Ask Next Step</b><small>What a word means, with the source</small></span></button>`;
+const askBtn=q=>`<button data-ask="${esc(q)}" ${st.asking?'disabled':''}>${esc(q)}</button>`;
+/* Says where an answer came from. "Live AI" appears only when a model wrote it just now. */
+const by=(a,q)=>a.by==='live'?'<p class="by live">Live AI</p>':a.by==='stored'?`<p class="by">Saved answer${q.toLowerCase()===a.question.toLowerCase()?'':`, to: “${esc(a.question)}”`}</p>`:a.by==='closest'?`<p class="by">Closest saved answer, to: “${esc(a.question)}”</p>`:'';
+const topics=()=>{const t=window.helper?.topics;return t?`<p class="rl" style="margin:18px 0 8px;color:var(--head)">All ${t.reduce((n,x)=>n+x[1].length,0)} saved questions</p>${t.map(([n,q])=>`<details class="top-q"><summary>${esc(n)}<small>${q.length}</small></summary><div class="sugg">${q.map(askBtn).join('')}</div></details>`).join('')}`:''};
 const planNote=()=>st.goal?`<div class="note"><b style="font-weight:500">My note:</b> ${label('q1',st.goal)}${st.when?' · '+label('q2',st.when):''}</div>`:'';
 const rows=()=>F.map((f,j)=>[f,j]).filter(([f])=>(st.cat==='All'||f[1]===st.cat)&&f.slice(0,3).join(' ').toLowerCase().includes(st.q.toLowerCase())).map(([f,j])=>`<button class="li" data-fund="${j}">${dot(f)}<span class="mid"><span class="nm">${f[0]}</span><small>${f[2]}</small></span><span class="r"><small>Risk</small><b>${RL[f[3]]}</b></span></button>`).join('')||'<p class="empty">No sample funds match.</p>';
 const doneSip=()=>st.done&&st.done.mode==='sip'?st.done:null;
@@ -130,11 +134,11 @@ const V={
   <div class="box" style="margin-top:10px"><b style="font-weight:500;color:var(--head)">How sure do you feel about this choice?</b><div class="conf">${[1,2,3,4,5].map(n=>`<button data-k="conf" data-v="${n}" aria-pressed="${st.conf===n}">${n}</button>`).join('')}</div>
   <div class="rl" style="display:flex;justify-content:space-between;margin-top:6px"><span>Not sure</span><span>Very sure</span></div></div></div>${foot('Go to Home',false,'home')}`},
  ask:()=>`${sb}<div class="body"><div class="top"><button class="ib" data-go="askback" aria-label="Back">${ic('back',2)}</button><span class="ttl">Ask Next Step</span></div>
-  <p class="sub" style="margin-bottom:12px">Short answers on fund basics, with the source. It does not suggest funds or amounts.</p>
-  ${st.asks.map(x=>`<section class="qa"><h3>${esc(x.q)}</h3>${x.err?`<p class="er" role="alert">${esc(x.err)}</p>`:x.a?`<p>${esc(x.a.answer)}</p>${x.a.sources.map(s=>`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.publisher)}</b> ${esc(s.title)}<small>${esc(s.where)} · checked ${esc(s.checked)}</small></a>`).join('')}`:'<p class="wait" role="status">Checking the sources</p>'}</section>`).join('')}
+  <p class="sub" style="margin-bottom:12px">Type any question on mutual funds or SIPs. You get a short answer with its source. It does not suggest funds or amounts.</p>
+  ${st.asks.map(x=>`<section class="qa"><h3>${esc(x.q)}</h3>${x.err?`<p class="er" role="alert">${esc(x.err)}</p>`:x.a?`${by(x.a,x.q)}<p>${esc(x.a.answer)}</p>${(x.a.related||[]).length?`<p class="rl" style="margin-bottom:8px">Saved questions that may help</p><div class="sugg">${x.a.related.map(askBtn).join('')}</div>`:''}${x.a.sources.map(s=>`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(s.publisher)}</b> ${esc(s.title)}<small>${esc(s.where)} · checked ${esc(s.checked)}</small></a>`).join('')}`:'<p class="wait" role="status">Looking for an answer</p>'}</section>`).join('')}
   <p class="rl" style="margin:${st.asks.length?'18px':'4px'} 0 8px;color:var(--head)">${st.asks.length?'Ask something else':'Try one of these'}</p>
-  <div class="sugg">${ASK.filter(a=>!st.asks.some(x=>x.q===a)).map(a=>`<button data-ask="${a}" ${st.asking?'disabled':''}>${a}</button>`).join('')}</div></div>
-  <form class="askf"><label class="vh" for="askq">Your question</label><input id="askq" maxlength="300" autocomplete="off" placeholder="Ask about a word or a rule" value="${esc(st.askText)}"><button class="btn" ${st.askText.trim()&&!st.asking?'':'disabled'}>Ask</button><small>General information, not advice. An AI model may word the answer, using only the source shown. Leave out personal details.</small></form>`,
+  <div class="sugg">${ASK.filter(a=>!st.asks.some(x=>x.q===a)).map(askBtn).join('')}</div>${topics()}</div>
+  <form class="askf"><label class="vh" for="askq">Your question</label><input id="askq" maxlength="300" autocomplete="off" placeholder="Type your question" value="${esc(st.askText)}"><button class="btn" ${st.askText.trim()&&!st.asking?'':'disabled'}>Ask</button><small>General information, not advice. Answers marked Live AI can have mistakes, so check the source. Leave out personal details.</small></form>`,
  sips:()=>{const d=doneSip();return`${sb}<div class="body">${hdr('SIPs')}
   <div class="box"><div class="kv"><span>Active SIPs</span><b>${d?2:1}</b></div><div class="kv"><span>Monthly amount</span><b>${inr(1000+(d?d.amt:0))}</b></div></div>
   <div class="sec"><b>Your SIPs</b></div>
@@ -196,14 +200,19 @@ scr.addEventListener('input',e=>{const t=e.target;
 scr.addEventListener('change',e=>{const k=e.target.dataset.sel;if(!k)return;
  st[k]=k==='payday'&&e.target.value==='last'?'last':+e.target.value;if(k==='payday')st.sipDay=null;
  ev(k==='payday'?'payday_set':'sip_date_set');redraw();const s=scr.querySelector(`[data-sel=${k}]`);if(s)s.focus()});
-/* Sends the typed question and nothing else: no goal, fund, amount, payday or work years. */
+/* Looks in the saved answers on this device first. Only a question without a strong match is sent, and
+   nothing else goes with it: no goal, fund, amount, payday or work years. */
 async function ask(q){q=q.trim();if(!q||st.asking)return;
- const item={q};st.asks.push(item);st.asking=true;st.askText='';draw();
- try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
-  const d=await r.json();if(r.ok)item.a=d;else item.err=d.error||'Something went wrong. Please try again.'}
- catch{item.err='Could not reach the helper. Check your connection and try again.'}
- st.asking=false;ev('ask_result',{result:item.a?item.a.kind:'error'});
- if(S[st.i].id==='ask'){draw();const l=scr.querySelector('.qa:last-of-type');if(l)l.scrollIntoView({block:'start'})}}
+ const item={q},near=window.helper?.local(q);st.asks.push(item);st.askText='';
+ if(near?.reply)item.a=near.reply;
+ else{st.asking=true;draw();
+  try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+   const d=await r.json();if(r.ok)item.a=d;else if(near)item.a=near.fallback;else item.err=d.error||'Something went wrong. Please try again.'}
+  catch{if(near)item.a=near.fallback;else item.err='Could not reach the helper. Check your connection and try again.'}
+  st.asking=false}
+ ev('ask_result',{result:item.a?item.a.kind:'error',by:item.a?.by||'none'});
+ if(S[st.i].id==='ask'){draw();const l=[...scr.querySelectorAll('.qa')].pop();if(l)l.scrollIntoView({block:'start'})}}
+window.addEventListener('helper-ready',()=>{if(S[st.i].id==='ask')redraw()});
 scr.addEventListener('submit',e=>{e.preventDefault();ask(st.askText)});
 $('vt').addEventListener('click',()=>{st.app=!st.app;draw()});
 $('flow').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const j=+b.dataset.jump;
