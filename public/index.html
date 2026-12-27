@@ -12,16 +12,23 @@
 <body class="app">
 <!-- The helper's robot, drawn for this app -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="robo" viewBox="0 0 48 48"><path d="M24 7v6" stroke="#fff" stroke-width="3"/><circle cx="24" cy="5.5" r="3.5" fill="#5ff0c4"/><rect x="2" y="20" width="8" height="13" rx="3.5" fill="#5ff0c4"/><rect x="38" y="20" width="8" height="13" rx="3.5" fill="#5ff0c4"/><rect x="6.5" y="11.5" width="35" height="31" rx="10.5" fill="#fff"/><rect x="11.5" y="18" width="25" height="14" rx="7" fill="#06382c"/><circle cx="18.7" cy="25" r="3.1" fill="#5ff0c4"/><circle cx="29.3" cy="25" r="3.1" fill="#5ff0c4"/><path d="M19.5 36q4.5 3.4 9 0" fill="none" stroke="#06382c" stroke-width="2.6" stroke-linecap="round"/></symbol></svg>
-<button class="vt" id="vt">Tester panel</button>
+<header class="topbar">
+<span class="mark"></span><p class="who"><b>Next Step</b><span>by Ravi Kant Bhagat</span></p>
+<label class="jump"><span>Go to screen</span><select id="jump"></select></label>
+<button id="reset">Reset</button><button id="share">Share</button>
+<button id="vt" aria-controls="notes">Tester panel</button>
+</header>
 <div class="wrap">
 <section class="side">
-<h1>Next Step</h1>
-<p>Helps first-job earners make a second investment they chose themselves: a salary-day reminder they opt in to, a note of their own goal, one plain guide that is the same for everyone, sourced answers to basic questions, then the app's full fund list.</p>
-<p class="disc">Student concept for a NextLeap PM Fellowship case by Ravi Kant Bhagat. Not a Groww product. Dummy data only, no real money or accounts, and not investment advice. Next Step never suggests, ranks or shortlists funds.</p>
-<ol class="flow" id="flow"></ol>
+<h1>A second investment they chose themselves</h1>
+<p class="lead">Next Step helps first-job earners invest again: a salary-day reminder they opt in to, one plain guide that is the same for everyone, sourced answers to basic questions, then the full fund list.</p>
+<div class="disc"><b>Student concept, not investment advice</b>
+<ul><li>Made for a NextLeap PM Fellowship case. Not a Groww product.</li><li>All funds, prices and people are made up. No real money or accounts.</li><li>Next Step never suggests, ranks or shortlists funds.</li></ul></div>
+<p class="links"><a href="https://github.com/PM-RaviKantBhagat/next-step-investing/blob/main/docs/milestone-4-prd.pdf" target="_blank" rel="noopener">Read the PRD</a><a href="https://github.com/PM-RaviKantBhagat/next-step-investing" target="_blank" rel="noopener">See the code</a></p>
+<div id="notes" class="notes">
 <div class="watch"><b>What to watch for on this screen</b><span id="watch"></span></div>
-<p style="margin:0;font-weight:500;font-size:14px">Event log</p><div class="log" id="log" aria-live="polite"></div>
-<p class="disc">Tap inside the phone to use the app, or jump to any step above.</p>
+<p class="logh">Event log</p><div class="log" id="log" aria-live="polite"></div>
+</div>
 </section>
 <div class="phone"><div class="stage"><div class="scr" id="scr"></div>
 <button class="fab" id="fab" data-go="ask" aria-label="Ask Next Step, the AI helper"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33.5"/><circle cx="36" cy="36" r="33.5" pathLength="100" stroke-dasharray="30 70"/></svg><svg class="robo" viewBox="0 0 48 48" aria-hidden="true"><use href="#robo"/></svg></button></div></div>

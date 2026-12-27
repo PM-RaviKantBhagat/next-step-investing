@@ -159,16 +159,16 @@ let tt,evs=[],last=-1;
 const ev=(n,p)=>{evs.push(n+(p?' '+JSON.stringify(p):''));$('log').innerHTML=evs.slice(-40).map(x=>`<div>${esc(x)}</div>`).join('');$('log').scrollTop=1e6};
 const shown={first:'optin_shown',notif:'nudge_shown',home:'home_card_shown',learn:'guide_viewed',list:'full_list_viewed',review:'review_viewed'};
 const toast=m=>{const e=scr.querySelector('.toast');if(!e)return;e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
-const draw=()=>{const s=S[st.i];document.body.classList.toggle('app',st.app);$('vt').textContent=st.app?'Tester panel':'Hide tester panel';
+const draw=()=>{const s=S[st.i];document.body.classList.toggle('app',st.app);$('vt').textContent=st.app?'Tester panel':'Hide tester panel';$('vt').setAttribute('aria-expanded',!st.app);$('jump').value=st.i;
  scr.innerHTML=(Q[s.id]?V.q(s.id):V[s.id]())+'<div class="toast" role="status"></div>';
  placeFab(s.id==='ask');
- $('flow').innerHTML=S.slice(0,FLOWN).map((x,j)=>`<li><button data-jump="${j}" ${j===st.i?'aria-current="step"':''}><span>${j+1}</span>${x.name}</button></li>`).join('');
  $('watch').textContent=s.watch;if(st.i!==last){last=st.i;if(shown[s.id])ev(shown[s.id])}};
 const redraw=()=>{const y=scr.querySelector('.body').scrollTop;draw();scr.querySelector('.body').scrollTop=y};
 const go=i=>{st.i=i;draw();scr.querySelector('.body').scrollTo(0,0)};
 const at=id=>S.findIndex(x=>x.id===id);
 const place=()=>{st.done={fund:st.fund??0,amt:st.amt,mode:st.mode,day:st.payday&&sipDay(),goal:st.goal};st.snooze=false};
 const begin=from=>{ev('flow_started',{from});st.goal=st.when=st.fund=st.conf=st.amt=st.sipDay=null;st.mode='sip';st.cat='All';st.q='';go(at('q1'))};
+const restart=()=>{evs=[];last=-1;$('log').innerHTML='';st={...fresh(),app:st.app};go(0)};
 scr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=S[st.i].id;
  if(d.tab){ev('tab_opened',{tab:d.tab});if(d.tab==='list'){st.cat='All';st.q=''}go(at(d.tab));return}
  if(d.catOpen){st.cat=d.catOpen;st.q='';go(at('list'));return}
@@ -193,7 +193,7 @@ scr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if(g==='home')go(at('home'));
  else if(g==='next'){if(Q[id])ev(id+'_noted',{added:true});if(id==='q2')st.back='q2';if(id==='fund')ev('fund_chosen',{fund:fund()[0]});if(id==='review'){place();ev('second_investment_set',{chosen:true,mode:st.mode,amount:st.amt})}go(st.i+1)}
  else if(g==='back')go(id==='q1'?at('home'):id==='learn'?at(st.back):st.i-1);
- else if(g==='restart'){evs=[];last=-1;$('log').innerHTML='';st={...fresh(),app:st.app};go(0)}
+ else if(g==='restart')restart()
  else if(g==='tester'){st.app=!st.app;draw()}
  else if(g==='notnow'){ev('not_now',{screen:id});st.snooze=true;st.skips++;go(at('home'));toast(st.skips>1?'No problem. We have removed this card.':'No problem. This card stays hidden for 7 days.')}
 });
@@ -223,6 +223,14 @@ $('fab').addEventListener('click',()=>{st.askBack=st.i;ev('ask_opened',{from:S[s
  scr.classList.add('grow');scr.querySelector('[data-go=askback]').focus({preventScroll:true})});
 scr.addEventListener('animationend',e=>{if(e.target===scr)scr.classList.remove('grow')});
 $('vt').addEventListener('click',()=>{st.app=!st.app;draw()});
-$('flow').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const j=+b.dataset.jump;
- if(j>3)st.goal??='unsure';if(j>4)st.when??='unsure';if(j>=at('fund'))st.fund??=0;if(j>=at('amount'))st.payday??=1;if(j>=at('review'))st.amt??=fund()[5];if(j===at('done')&&!st.done)place();go(j)});
+/* Jumping ahead fills in what the skipped screens would have asked. */
+const jump=j=>{if(S[j].id==='ask'){if(S[st.i].id!=='ask')st.askBack=st.i;go(j);return}
+ if(j<FLOWN){if(j>3)st.goal??='unsure';if(j>4)st.when??='unsure';if(j>=at('fund'))st.fund??=0;if(j>=at('amount'))st.payday??=1;if(j>=at('review'))st.amt??=fund()[5];if(j===at('done')&&!st.done)place();}
+ go(j)};
+$('jump').innerHTML=S.map((x,j)=>`<option value="${j}">${j<FLOWN?j+1+'. ':''}${x.name}</option>`).join('');
+$('jump').addEventListener('change',e=>jump(+e.target.value));
+$('reset').addEventListener('click',restart);
+let sh;
+$('share').addEventListener('click',async()=>{const say=t=>{$('share').textContent=t;clearTimeout(sh);sh=setTimeout(()=>$('share').textContent='Share',2600)};
+ try{await navigator.clipboard.writeText(location.origin+'/');say('Link copied')}catch{say('Copy the address above')}});
 draw();
