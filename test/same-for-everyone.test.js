@@ -15,7 +15,7 @@ function open() {
   window.fetch = async (url, o) => { sent.push({ url, body: o.body }); return { ok: true, json: async () => ({ kind: 'not_covered', answer: 'x', sources: [] }) }; };
   window.helper = { local, topics: [] };
   window.eval(read('app.js'));
-  const $ = s => window.document.querySelector('#scr ' + s);
+  const $ = s => window.document.querySelector('.stage ' + s);
   const click = s => { const e = $(s); assert.ok(e, 'no element: ' + s); assert.ok(!e.disabled, 'disabled: ' + s); e.click(); };
   const set = (k, v) => { const e = $(`[data-sel=${k}]`); e.value = v; e.dispatchEvent(new window.Event('change', { bubbles: true })); };
   const type = (id, v) => { const e = $('#' + id); e.value = v; e.dispatchEvent(new window.Event('input', { bubbles: true })); };
@@ -127,4 +127,17 @@ test('a question with a saved answer never leaves the phone', async () => {
   assert.equal(a.sent.length, 0);
   assert.match(a.body(), /Saved answer/);
   assert.doesNotMatch(a.body(), /class="by live"/);
+});
+
+test('the round chat button opens the chat and brings people back to the same screen', () => {
+  const a = open();
+  assert.ok(a.$('#fab').hidden); // not on the opt-in screen
+  a.click('[data-go=optout]');
+  assert.ok(!a.$('#fab').hidden);
+  const home = a.body();
+  a.click('#fab');
+  assert.ok(a.$('#askq'));
+  assert.ok(a.$('#fab').hidden);
+  a.click('[data-go=askback]');
+  assert.equal(a.body(), home);
 });

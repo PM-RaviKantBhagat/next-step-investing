@@ -29,7 +29,7 @@ NextLeap PM Fellowship, Groww case, by Ravi Kant Bhagat.
 2. **Goal note:** optional, and only for the user.
 3. **Guide:** five fund types in plain words, the same for everyone.
 4. **Full list:** every sample fund, A to Z. Each fund page shows the same four facts.
-5. **Ask Next Step:** type any question about mutual funds or SIPs, or browse 158 saved ones. Each answer is short and shows its source.
+5. **Ask Next Step:** a round chat button with a slowly turning ring. Tap it to type any question about mutual funds or SIPs, or browse 158 saved ones. Each answer is short and shows its source.
 6. **Amount, check, confirm:** the amount starts empty. Nothing happens without Confirm.
 
 ## Sample Q&A
